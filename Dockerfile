@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine AS build
+FROM golang:1.27.5-alpine AS build
 
 ARG version=unknown
 
@@ -21,7 +21,7 @@ RUN module_path=$(go list -m) && \
 										-ldflags "-X ${module_path}/cmd/version.version=$version" \
 										.
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache \
     ca-certificates \
